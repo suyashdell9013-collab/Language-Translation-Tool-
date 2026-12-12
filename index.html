@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Babel Desk – Language Translator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><div class="logo">Babel Desk</div><p class="hello" id="hello" aria-hidden="true">Hello</p></header>
+<main>
+  <h1>Say it in any language.</h1>
+  <p class="lead">Type or speak, pick a language, and get the translation instantly. Detects your language automatically.</p>
+
+  <section class="board" aria-label="Translator">
+    <div class="pane">
+      <div class="bar"><select id="src" aria-label="Translate from"></select><span id="detected" class="det"></span></div>
+      <textarea id="input" maxlength="500" placeholder="Type or paste text here…" aria-label="Text to translate"></textarea>
+      <div class="bar"><div class="tools">
+        <button class="icon" id="mic" title="Speak your text" aria-label="Voice input">🎤</button>
+        <button class="icon" id="speakSrc" title="Listen" aria-label="Listen to original">🔊</button>
+        <button class="icon" id="clear" title="Clear" aria-label="Clear text">✕</button></div>
+        <small id="count">0 / 500</small></div>
+    </div>
+
+    <button class="swap" id="swap" title="Swap languages" aria-label="Swap languages">⇄</button>
+
+    <div class="pane out">
+      <div class="bar"><select id="tgt" aria-label="Translate to"></select></div>
+      <div id="output" class="result" aria-live="polite">Your translation appears here.</div>
+      <div class="bar"><div class="tools">
+        <button class="icon" id="speakTgt" title="Listen" aria-label="Listen to translation">🔊</button>
+        <button class="icon" id="copy" title="Copy" aria-label="Copy translation">📋</button></div>
+        <small id="status"></small></div>
+    </div>
+  </section>
+
+  <button class="go" id="go">Translate</button>
+
+  <section class="history"><div class="hh"><h2>Recent translations</h2><button class="link" id="clearHist">Clear history</button></div>
+    <ul id="histList"></ul></section>
+</main>
+<footer>Powered by the free MyMemory API · Voice features work best in Chrome and Edge</footer>
+<script src="script.js"></script>
+</body></html>
